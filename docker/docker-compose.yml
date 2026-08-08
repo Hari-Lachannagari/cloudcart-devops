@@ -1,0 +1,7 @@
+services:
+  user-service:
+    build:
+      context: ../services/user-service
+    container_name: cloudcart-user-service
+    ports:
+      - "8001:8001"
