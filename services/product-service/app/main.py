@@ -1,10 +1,39 @@
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI(
     title="CloudCart Product Service",
-    description="Product management service for CloudCart",
     version="1.0.0",
+    description="Product management service for CloudCart",
 )
+
+# Allow frontend to access the Product Service
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:3000",
+        "http://localhost:3001",
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+
+@app.get("/")
+def root():
+    return {
+        "service": "product-service",
+        "status": "running",
+    }
+
+
+@app.get("/health")
+def health():
+    return {
+        "status": "healthy",
+    }
+
 
 products = [
     {
@@ -29,21 +58,6 @@ products = [
         "stock": 50,
     },
 ]
-
-
-@app.get("/")
-def root():
-    return {
-        "service": "product-service",
-        "status": "running",
-    }
-
-
-@app.get("/health")
-def health():
-    return {
-        "status": "healthy",
-    }
 
 
 @app.get("/products")
